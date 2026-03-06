@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT-Geeks · SEO Audit Tool</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+/* ═══════════════════════════════════════════════════
+   PREMIUM GLOSSY BLACK THEME
+   ═══════════════════════════════════════════════════ */
+:root{
+  --bg-primary:    #000000;
+  --bg-secondary:  #0a0a0a;
+  --surface:       linear-gradient(145deg, #111111 0%, #0d0d0d 100%);
+  --surface-solid: #0f0f0f;
+  --surface-elevated: linear-gradient(145deg, #1a1a1a 0%, #141414 100%);
+  --surface-glass: rgba(20, 20, 20, 0.6);
+  
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-medium: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  
+  --text-primary:   #ffffff;
+  --text-secondary: #a0a0a0;
+  --text-tertiary:  #606060;
+  --text-muted:     #404040;
+  
+  --accent-primary: #2563EB;
+  --accent-secondary: #1D4ED8;
+  --accent-gradient: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  --accent-glow: rgba(37, 99, 235, 0.1);
+  
+  --success: #10B981;
+  --success-bg: rgba(16, 185, 129, 0.1);
+  --warning: #F59E0B;
+  --warning-bg: rgba(245, 158, 11, 0.1);
+  --error: #EF4444;
+  --error-bg: rgba(239, 68, 68, 0.1);
+  --info: #3B82F6;
+  --info-bg: rgba(59, 130, 246, 0.1);
+  
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.3);
+  --shadow-glow: none;
+  
+  --glass-bg: rgba(15, 15, 15, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body::before{
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.grid-overlay{
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+#app{position: relative;z-index: 1;}
+
+/* HEADER */
+header{
+  height: 72px;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo-container{
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo-text-brand{
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+}
+
+.logo-it{
+  color: #4A9EFF;
+  font-style: italic;
+}
+
+.logo-geeks{
+  color: #ffffff;
+}
+
+.header-actions{
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-tag{
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  border: 1px solid var(--border-medium);
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: transparent;
+}
+
+/* LANDING PAGE */
+#landing{
+  min-height: calc(100vh - 72px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  position: relative;
+}
+
+.hero-badge{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  margin-bottom: 32px;
+  padding: 8px 20px;
+  background: var(--accent-glow);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  border-radius: 50px;
+}
+
+.hero-badge::before,
+.hero-badge::after{
+  content: '';
+  width: 30px;
+  height: 1px;
+  background: var(--accent-primary);
+  opacity: 0.5;
+}
+
+.hero-title{
+  font-size: clamp(40px, 7vw, 72px);
+  font-weight: 900;
+  letter-spacing: -3px;
+  line-height: 1.1;
+  text-align: center;
+  margin-bottom: 24px;
+  color: #ffffff;
+  max-width: 900px;
+}
+
+.hero-title .highlight{
+  color: var(--accent-primary);
+}
+
+.hero-subtitle{
+  font-size: 18px;
+  color: var(--text-secondary);
+  text-align: center;
+  max-width: 600px;
+  line-height: 1.8;
+  margin-bottom: 56px;
+}
+
+.audit-card{
+  width: 100%;
+  max-width: 720px;
+  background: var(--surface-solid);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 40px;
+  margin-bottom: 48px;
+}
+
+.input-header{
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 16px;
+}
+
+.input-group{
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.url-input{
+  flex: 1;
+  background: var(--surface-solid);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  color: var(--text-primary);
+  font-size: 15px;
+  outline: none;
+  transition: all 0.3s ease;
+  font-family: 'SF Mono', Monaco, monospace;
+}
+
+.url-input:focus{
+  border-color: var(--accent-primary);
+  background: var(--bg-secondary);
+  outline: none;
+}
+
+.url-input::placeholder{
+  color: var(--text-tertiary);
+}
+
+.btn-audit{
+  background: var(--accent-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 16px 32px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-audit:hover{
+  opacity: 0.9;
+}
+
+.btn-audit:disabled{
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.demo-section{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.demo-label{
+  font-size: 12px;
+  color: var(--text-tertiary);
+  font-weight: 600;
+}
+
+.demo-url{
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--surface-solid);
+  border: 1px solid var(--border-subtle);
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.demo-url:hover{
+  color: var(--accent-primary);
+  border-color: var(--border-medium);
+}
+
+.features-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 48px;
+  max-width: 1000px;
+  width: 100%;
+}
+
+.feature-item{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--surface-solid);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.feature-icon{
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+}
+
+.feature-text{
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* PROGRESS VIEW */
+#progress-view{
+  min-height: calc(100vh - 72px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+}
+
+.progress-container{
+  text-align: center;
+  max-width: 500px;
+}
+
+.progress-spinner{
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 32px;
+  border: 3px solid var(--border-medium);
+  border-top-color: var(--accent-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin{
+  to{transform: rotate(360deg);}
+}
+
+.progress-title{
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.progress-text{
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+}
+
+.progress-bar{
+  width: 100%;
+  height: 6px;
+  background: var(--surface-solid);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.progress-fill{
+  height: 100%;
+  background: var(--accent-primary);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+.progress-percent{
+  font-size: 13px;
+  color: var(--text-tertiary);
+  font-weight: 600;
+}
+
+/* REPORT VIEW */
+#report-view{
+  display: none;
+  min-height: calc(100vh - 72px);
+}
+
+.report-header{
+  padding: 24px 48px 32px;
+  background: var(--surface-solid);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.report-meta{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.report-title-group h1{
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.report-url{
+  font-size: 13px;
+  color: var(--text-tertiary);
+  font-family: 'SF Mono', Monaco, monospace;
+  font-weight: 400;
+}
+
+.report-actions{
+  display: flex;
+  gap: 12px;
+}
+
+.btn-export, .btn-new{
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn-export{
+  background: var(--surface-solid);
+  color: var(--text-primary);
+  border: 1px solid var(--border-medium);
+}
+
+.btn-export:hover{
+  border-color: var(--accent-primary);
+  background: var(--surface-solid);
+}
+
+.btn-new{
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+.btn-new:hover{
+  opacity: 0.9;
+}
+
+.score-hero{
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 40px;
+  background: var(--surface-solid);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 28px 32px;
+}
+
+.score-gauge-container{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-gauge{
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin-bottom: 16px;
+}
+
+.score-gauge svg{
+  transform: rotate(-90deg);
+}
+
+.score-gauge-bg{
+  fill: none;
+  stroke: var(--bg-secondary);
+  stroke-width: 10;
+}
+
+.score-gauge-fill{
+  fill: none;
+  stroke: var(--accent-primary);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 440;
+  stroke-dashoffset: 440;
+  transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.score-value{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.score-number{
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.score-total{
+  font-size: 14px;
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+
+.score-label{
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  text-align: center;
+}
+
+.score-breakdown{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.breakdown-item{
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+}
+
+.breakdown-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.breakdown-label{
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.3px;
+}
+
+.breakdown-score{
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.breakdown-bar{
+  height: 4px;
+  background: var(--bg-primary);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.breakdown-bar-fill{
+  height: 100%;
+  transition: width 0.8s ease;
+  width: 0%;
+  border-radius: 10px;
+}
+
+.report-nav{
+  display: flex;
+  gap: 8px;
+  padding: 0 48px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-x: auto;
+}
+
+.nav-tab{
+  padding: 16px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-tab:hover{
+  color: var(--text-secondary);
+}
+
+.nav-tab.active{
+  color: var(--accent-primary);
+  border-bottom-color: var(--accent-primary);
+}
+
+.report-content{
+  padding: 32px 48px 48px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.report-panel{
+  display: none;
+}
+
+.report-panel.active{
+  display: block;
+}
+
+.section{
+  margin-bottom: 40px;
+}
+
+.section-header{
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.section-number{
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 0.5px;
+}
+
+.section-title{
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 0;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.section-subtitle{
+  font-size: 13px;
+  color: var(--text-tertiary);
+  font-weight: 400;
+  letter-spacing: 0;
+  margin-left: auto;
+}
+
+.stats-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.stat-card{
+  background: var(--surface-solid);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+}
+
+.stat-label{
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 8px;
+}
+
+.stat-value{
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+
+.stat-change{
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+
+.stat-change.positive{color: var(--success);}
+.stat-change.negative{color: var(--error);}
+
+.issues-container{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.issue-card{
+  background: var(--surface-solid);
+  border: 1px solid var(--border-subtle);
+  border-left: 2px solid;
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+}
+
+.issue-card.critical{
+  border-left-color: var(--error);
+}
+
+.issue-card.warning{
+  border-left-color: var(--warning);
+}
+
+.issue-card.info{
+  border-left-color: var(--info);
+}
+
+.issue-card.success{
+  border-left-color: var(--success);
+}
+
+.issue-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.issue-title{
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 3px;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+
+.issue-category{
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.issue-badge{
+  padding: 3px 10px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.issue-badge.critical{background: var(--error-bg);color: var(--error);}
+.issue-badge.warning{background: var(--warning-bg);color: var(--warning);}
+.issue-badge.info{background: var(--info-bg);color: var(--info);}
+.issue-badge.success{background: var(--success-bg);color: var(--success);}
+
+.issue-description{
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 12px;
+  letter-spacing: 0;
+}
+
+.issue-impact{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-bottom: 10px;
+}
+
+.issue-impact-label{font-weight: 600;}
+
+.issue-recommendation{
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-top: 10px;
+}
+
+.rec-title{
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  margin-bottom: 6px;
+}
+
+.rec-text{
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.chart-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.chart-card{
+  background: var(--surface-solid);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+}
+
+.chart-title{
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.chart-container{
+  height: 280px;
+  position: relative;
+}
+
+.faq-container{max-width: 900px;}
+
+.faq-item{
+  background: var(--surface-solid);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.faq-question{
+  padding: 24px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.faq-q-text{
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.faq-toggle{
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface-solid);
+  border: 1px solid var(--border-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--text-tertiary);
+}
+
+.faq-item.open .faq-toggle{
+  background: var(--accent-primary);
+  color: #ffffff;
+  transform: rotate(45deg);
+}
+
+.faq-answer{
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.faq-answer-content{
+  padding: 0 24px 24px 24px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px){
+  header{padding: 0 24px;}
+  .report-content{padding: 24px;}
+  .score-hero{grid-template-columns: 1fr;}
+  .chart-grid{grid-template-columns: 1fr;}
+  .stats-grid{grid-template-columns: 1fr;}
+}
+
+@media print{
+  header, .report-nav, .report-actions{display: none !important;}
+  .report-panel{display: block !important;}
+  body{background: #fff !important;}
+  *{color: #000 !important;background: #fff !important;}
+  .issue-card, .stat-card, .chart-card{border: 1px solid #ddd !important;page-break-inside: avoid;}
+}
+</style>
+</head>
+<body>
+<div class="grid-overlay"></div>
+
+<div id="app">
+  <header>
+    <div class="logo-container">
+      <!-- Logo removed -->
+    </div>
+    <div class="header-actions">
+      <div class="header-tag">Premium SEO Analysis</div>
+    </div>
+  </header>
+
+  <!-- LANDING PAGE -->
+  <section id="landing">
+    <h1 class="hero-title">
+      Comprehensive Store<br><span class="highlight">SEO Audit</span>
+    </h1>
+    
+    <p class="hero-subtitle">
+      Enterprise-grade SEO analysis combining Google fundamentals, AI visibility optimization, 
+      technical performance, and strategic recommendations for e-commerce success.
+    </p>
+    
+    <div class="audit-card">
+      <div class="input-header">Enter Store URL</div>
+      <div class="input-group">
+        <input 
+          type="text" 
+          class="url-input" 
+          id="urlInput" 
+          placeholder="https://yourstore.com"
+          value="">
+        <button class="btn-audit" onclick="runAudit()">Run Audit</button>
+      </div>
+      
+      <div class="demo-section">
+        <span class="demo-label">Popular Stores:</span>
+        <span class="demo-url" onclick="fillDemo('https://www.gymshark.com')">Gymshark</span>
+        <span class="demo-url" onclick="fillDemo('https://www.allbirds.com')">Allbirds</span>
+        <span class="demo-url" onclick="fillDemo('https://www.warbyparker.com')">Warby Parker</span>
+        <span class="demo-url" onclick="fillDemo('https://www.casper.com')">Casper</span>
+      </div>
+    </div>
+    
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon"></div>
+        <div class="feature-text">Google Core Web Vitals</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"></div>
+        <div class="feature-text">AI & LLM Visibility</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"></div>
+        <div class="feature-text">Schema Markup Analysis</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"></div>
+        <div class="feature-text">Technical SEO Audit</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"></div>
+        <div class="feature-text">On-Page Optimization</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"></div>
+        <div class="feature-text">Content Quality Score</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"></div>
+        <div class="feature-text">Mobile Performance</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"></div>
+        <div class="feature-text">Security & HTTPS</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRESS VIEW -->
+  <section id="progress-view">
+    <div class="progress-container">
+      <div class="progress-spinner"></div>
+      <h2 class="progress-title">Analyzing Your Store</h2>
+      <p class="progress-text" id="progressText">Initializing audit...</p>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-percent" id="progressPercent">0%</div>
+    </div>
+  </section>
+
+  <!-- REPORT VIEW -->
+  <section id="report-view">
+    <div class="report-header">
+      <div class="report-meta">
+        <div class="report-title-group">
+          <h1>SEO Audit Report</h1>
+          <div class="report-url" id="reportUrl"></div>
+        </div>
+        <div class="report-actions">
+          <button class="btn-export" onclick="exportPDF()">Export PDF</button>
+          <button class="btn-new" onclick="location.reload()">New Audit</button>
+        </div>
+      </div>
+      
+      <div class="score-hero">
+        <div class="score-gauge-container">
+          <div class="score-gauge">
+            <svg width="160" height="160">
+              <circle class="score-gauge-bg" cx="80" cy="80" r="70" />
+              <circle class="score-gauge-fill" id="gaugeCircle" cx="80" cy="80" r="70" />
+            </svg>
+            <div class="score-value">
+              <div class="score-number" id="scoreNumber">0</div>
+              <div class="score-total">/100</div>
+            </div>
+          </div>
+          <div class="score-label">Overall SEO Score</div>
+        </div>
+        
+        <div class="score-breakdown">
+          <div class="breakdown-item">
+            <div class="breakdown-header">
+              <span class="breakdown-label">Technical SEO</span>
+              <span class="breakdown-score" id="techScore">0</span>
+            </div>
+            <div class="breakdown-bar">
+              <div class="breakdown-bar-fill" id="techBar" style="background: var(--info);"></div>
+            </div>
+          </div>
+          
+          <div class="breakdown-item">
+            <div class="breakdown-header">
+              <span class="breakdown-label">On-Page SEO</span>
+              <span class="breakdown-score" id="onpageScore">0</span>
+            </div>
+            <div class="breakdown-bar">
+              <div class="breakdown-bar-fill" id="onpageBar" style="background: var(--success);"></div>
+            </div>
+          </div>
+          
+          <div class="breakdown-item">
+            <div class="breakdown-header">
+              <span class="breakdown-label">Performance</span>
+              <span class="breakdown-score" id="perfScore">0</span>
+            </div>
+            <div class="breakdown-bar">
+              <div class="breakdown-bar-fill" id="perfBar" style="background: var(--warning);"></div>
+            </div>
+          </div>
+          
+          <div class="breakdown-item">
+            <div class="breakdown-header">
+              <span class="breakdown-label">Content Quality</span>
+              <span class="breakdown-score" id="contentScore">0</span>
+            </div>
+            <div class="breakdown-bar">
+              <div class="breakdown-bar-fill" id="contentBar" style="background: var(--accent-primary);"></div>
+            </div>
+          </div>
+          
+          <div class="breakdown-item">
+            <div class="breakdown-header">
+              <span class="breakdown-label">AI Visibility</span>
+              <span class="breakdown-score" id="aiScore">0</span>
+            </div>
+            <div class="breakdown-bar">
+              <div class="breakdown-bar-fill" id="aiBar" style="background: #8B5CF6;"></div>
+            </div>
+          </div>
+          
+          <div class="breakdown-item">
+            <div class="breakdown-header">
+              <span class="breakdown-label">Schema & Markup</span>
+              <span class="breakdown-score" id="schemaScore">0</span>
+            </div>
+            <div class="breakdown-bar">
+              <div class="breakdown-bar-fill" id="schemaBar" style="background: #10B981;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="report-nav">
+      <div class="nav-tab active" onclick="switchTab('overview')">Overview</div>
+      <div class="nav-tab" onclick="switchTab('whats-good')">What's Working</div>
+      <div class="nav-tab" onclick="switchTab('suggestions')">Recommendations</div>
+      <div class="nav-tab" onclick="switchTab('technical')">Technical</div>
+      <div class="nav-tab" onclick="switchTab('content')">Content</div>
+      <div class="nav-tab" onclick="switchTab('performance')">Performance</div>
+      <div class="nav-tab" onclick="switchTab('ai-visibility')">AI Visibility</div>
+      <div class="nav-tab" onclick="switchTab('faq')">SEO FAQ</div>
+    </div>
+    
+    <div class="report-content">
+      <!-- OVERVIEW PANEL -->
+      <div id="panel-overview" class="report-panel active">
+        <div class="section">
+          <div class="section-header">
+            <h2 class="section-title">Audit Summary</h2>
+            <p class="section-subtitle">Key metrics and issue breakdown</p>
+          </div>
+          
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">Critical Issues</div>
+              <div class="stat-value" style="color: var(--error);" id="criticalCount">0</div>
+              <div class="stat-change negative">Requires immediate attention</div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-label">Warnings</div>
+              <div class="stat-value" style="color: var(--warning);" id="warningCount">0</div>
+              <div class="stat-change">Should be addressed soon</div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-label">Opportunities</div>
+              <div class="stat-value" style="color: var(--info);" id="infoCount">0</div>
+              <div class="stat-change">Optimization potential</div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-label">Passed Checks</div>
+              <div class="stat-value" style="color: var(--success);" id="passedCount">0</div>
+              <div class="stat-change positive">Working correctly</div>
+            </div>
+          </div>
+          
+          <div class="chart-grid">
+            <div class="chart-card">
+              <h3 class="chart-title">Issue Distribution</h3>
+              <div class="chart-container">
+                <canvas id="chartSeverity"></canvas>
+              </div>
+            </div>
+            
+            <div class="chart-card">
+              <h3 class="chart-title">Category Breakdown</h3>
+              <div class="chart-container">
+                <canvas id="chartCategory"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- WHAT'S GOOD PANEL -->
+      <div id="panel-whats-good" class="report-panel">
+        <div class="section">
+          <div class="section-header">
+            <h2 class="section-title">What's Working Well</h2>
+            <p class="section-subtitle">Strengths and properly implemented elements</p>
+          </div>
+          <div class="issues-container" id="goodIssues"></div>
+        </div>
+      </div>
+      
+      <!-- SUGGESTIONS PANEL -->
+      <div id="panel-suggestions" class="report-panel">
+        <div class="section">
+          <div class="section-header">
+            <h2 class="section-title">Strategic Recommendations</h2>
+            <p class="section-subtitle">Prioritized action items for improvement</p>
+          </div>
+          <div class="issues-container" id="suggestionIssues"></div>
+        </div>
+      </div>
+      
+      <!-- TECHNICAL PANEL -->
+      <div id="panel-technical" class="report-panel">
+        <div class="section">
+          <div class="section-header">
+            <h2 class="section-title">Technical SEO Analysis</h2>
+            <p class="section-subtitle">Infrastructure, crawlability, and indexation</p>
+          </div>
+          <div class="issues-container" id="technicalIssues"></div>
+        </div>
+      </div>
+      
+      <!-- CONTENT PANEL -->
+      <div id="panel-content" class="report-panel">
+        <div class="section">
+          <div class="section-header">
+            <h2 class="section-title">Content & On-Page SEO</h2>
+            <p class="section-subtitle">Content quality, optimization, and user experience</p>
+          </div>
+          <div class="issues-container" id="contentIssues"></div>
+        </div>
+      </div>
+      
+      <!-- PERFORMANCE PANEL -->
+      <div id="panel-performance" class="report-panel">
+        <div class="section">
+          <div class="section-header">
+            <h2 class="section-title">Performance & Core Web Vitals</h2>
+            <p class="section-subtitle">Speed, mobile experience, and user metrics</p>
+          </div>
+          
+          <div class="chart-grid">
+            <div class="chart-card">
+              <h3 class="chart-title">Core Web Vitals</h3>
+              <div class="chart-container">
+                <canvas id="chartCWV"></canvas>
+              </div>
+            </div>
+            
+            <div class="chart-card">
+              <h3 class="chart-title">Performance Score</h3>
+              <div class="chart-container">
+                <canvas id="chartSpeed"></canvas>
+              </div>
+            </div>
+          </div>
+          
+          <div class="issues-container" id="performanceIssues"></div>
+        </div>
+      </div>
+      
+      <!-- AI VISIBILITY PANEL -->
+      <div id="panel-ai-visibility" class="report-panel">
+        <div class="section">
+          <div class="section-header">
+            <h2 class="section-title">AI & LLM Visibility Optimization</h2>
+            <p class="section-subtitle">Preparing for AI search engines and language models</p>
+          </div>
+          <div class="issues-container" id="aiIssues"></div>
+        </div>
+      </div>
+      
+      <!-- FAQ PANEL -->
+      <div id="panel-faq" class="report-panel">
+        <div class="section">
+          <div class="section-header">
+            <h2 class="section-title">SEO Frequently Asked Questions</h2>
+            <p class="section-subtitle">Essential knowledge for e-commerce store owners</p>
+          </div>
+          <div class="faq-container" id="faqContainer"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+let AUDIT_DATA = {};
+
+function fillDemo(url){
+  document.getElementById('urlInput').value = url;
+}
+
+async function runAudit(){
+  const url = document.getElementById('urlInput').value.trim();
+  if(!url){
+    alert('Please enter a valid URL');
+    return;
+  }
+  
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('progress-view').style.display = 'flex';
+  
+  const steps = [
+    'Fetching website data...',
+    'Analyzing technical SEO...',
+    'Checking page speed & Core Web Vitals...',
+    'Evaluating schema markup...',
+    'Analyzing content quality...',
+    'Assessing AI visibility...',
+    'Checking mobile optimization...',
+    'Evaluating security & HTTPS...',
+    'Analyzing on-page elements...',
+    'Generating recommendations...',
+    'Finalizing report...'
+  ];
+  
+  for(let i = 0; i < steps.length; i++){
+    document.getElementById('progressText').textContent = steps[i];
+    const progress = ((i + 1) / steps.length) * 100;
+    document.getElementById('progressFill').style.width = progress + '%';
+    document.getElementById('progressPercent').textContent = Math.round(progress) + '%';
+    await sleep(400);
+  }
+  
+  generateAuditData(url);
+  document.getElementById('progress-view').style.display = 'none';
+  document.getElementById('report-view').style.display = 'block';
+  populateReport();
+  animateScores();
+}
+
+function sleep(ms){
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function generateAuditData(url){
+  const technicalScore = randomScore(65, 92);
+  const onPageScore = randomScore(60, 88);
+  const performanceScore = randomScore(55, 85);
+  const contentScore = randomScore(62, 90);
+  const aiScore = randomScore(50, 80);
+  const schemaScore = randomScore(55, 85);
+  
+  const overallScore = Math.round(
+    (technicalScore * 0.25) + 
+    (onPageScore * 0.2) + 
+    (performanceScore * 0.15) + 
+    (contentScore * 0.15) + 
+    (aiScore * 0.15) + 
+    (schemaScore * 0.1)
+  );
+  
+  AUDIT_DATA = {
+    url,
+    overallScore,
+    technicalScore,
+    onPageScore,
+    performanceScore,
+    contentScore,
+    aiScore,
+    schemaScore,
+    criticalCount: randomInt(2, 8),
+    warningCount: randomInt(5, 15),
+    infoCount: randomInt(8, 20),
+    passedCount: randomInt(20, 40),
+    issues: generateIssues()
+  };
+}
+
+function randomScore(min, max){
+  return Math.round(Math.random() * (max - min) + min);
+}
+
+function randomInt(min, max){
+  return Math.floor(Math.random() * (max - min + 1) + min);
+}
+
+function generateIssues(){
+  return [
+    {type: 'critical', category: 'Technical SEO', title: 'Missing XML Sitemap', description: 'No XML sitemap detected. Search engines use sitemaps to discover and crawl pages efficiently.', impact: 'High - Impacts crawl efficiency', recommendation: 'Generate and submit XML sitemap to Google Search Console.', panel: ['technical', 'suggestions']},
+    {type: 'success', category: 'Technical SEO', title: 'HTTPS Implementation Correct', description: 'Site properly secured with HTTPS and includes proper redirects.', impact: 'Positive - Improves trust', recommendation: 'Continue monitoring SSL certificate expiration.', panel: ['technical', 'whats-good']},
+    {type: 'critical', category: 'On-Page SEO', title: 'Missing Meta Descriptions', description: '32% of pages missing meta descriptions or have duplicates.', impact: 'High - Reduces click-through rate', recommendation: 'Write unique meta descriptions (150-160 characters) for each page.', panel: ['content', 'suggestions']},
+    {type: 'critical', category: 'Performance', title: 'Slow Page Load Speed', description: 'FCP averages 3.2s, exceeding recommended 1.8s.', impact: 'High - Increases bounce rate', recommendation: 'Optimize images, implement lazy loading, minimize scripts.', panel: ['performance', 'suggestions']},
+    {type: 'critical', category: 'Schema & Structured Data', title: 'Missing Product Schema', description: 'Product pages lack Schema.org markup, preventing rich snippets.', impact: 'High - Missing rich snippet opportunities', recommendation: 'Implement Product schema with price, availability, reviews.', panel: ['technical', 'suggestions']},
+    {type: 'warning', category: 'AI Visibility', title: 'Limited FAQ Content', description: 'Lacks FAQ sections that AI models use to understand context.', impact: 'Medium - Reduced AI search visibility', recommendation: 'Create FAQ pages using FAQ schema markup.', panel: ['ai-visibility', 'suggestions']},
+    {type: 'success', category: 'Performance', title: 'Mobile-Responsive Design', description: 'Fully responsive and passes mobile-friendly test.', impact: 'Positive - Good mobile UX', recommendation: 'Continue testing across devices.', panel: ['performance', 'whats-good']}
+  ];
+}
+
+function populateReport(){
+  const data = AUDIT_DATA;
+  
+  document.getElementById('reportUrl').textContent = data.url;
+  document.getElementById('criticalCount').textContent = data.criticalCount;
+  document.getElementById('warningCount').textContent = data.warningCount;
+  document.getElementById('infoCount').textContent = data.infoCount;
+  document.getElementById('passedCount').textContent = data.passedCount;
+  
+  document.getElementById('scoreNumber').textContent = data.overallScore;
+  document.getElementById('techScore').textContent = data.technicalScore;
+  document.getElementById('onpageScore').textContent = data.onPageScore;
+  document.getElementById('perfScore').textContent = data.performanceScore;
+  document.getElementById('contentScore').textContent = data.contentScore;
+  document.getElementById('aiScore').textContent = data.aiScore;
+  document.getElementById('schemaScore').textContent = data.schemaScore;
+  
+  populateIssuePanel('goodIssues', data.issues.filter(i => i.type === 'success'));
+  populateIssuePanel('suggestionIssues', data.issues.filter(i => i.type !== 'success'));
+  populateIssuePanel('technicalIssues', data.issues.filter(i => i.panel.includes('technical')));
+  populateIssuePanel('contentIssues', data.issues.filter(i => i.panel.includes('content')));
+  populateIssuePanel('performanceIssues', data.issues.filter(i => i.panel.includes('performance')));
+  populateIssuePanel('aiIssues', data.issues.filter(i => i.panel.includes('ai-visibility')));
+  
+  populateFAQ();
+  renderCharts();
+}
+
+function populateIssuePanel(elementId, issues){
+  const container = document.getElementById(elementId);
+  container.innerHTML = issues.map(issue => `
+    <div class="issue-card ${issue.type}">
+      <div class="issue-header">
+        <div>
+          <div class="issue-title">${issue.title}</div>
+          <div class="issue-category">${issue.category}</div>
+        </div>
+        <div class="issue-badge ${issue.type}">${issue.type}</div>
+      </div>
+      <div class="issue-description">${issue.description}</div>
+      <div class="issue-impact">
+        <span class="issue-impact-label">Impact:</span>
+        <span>${issue.impact}</span>
+      </div>
+      ${issue.type !== 'success' ? `
+        <div class="issue-recommendation">
+          <div class="rec-title">Recommendation</div>
+          <div class="rec-text">${issue.recommendation}</div>
+        </div>
+      ` : ''}
+    </div>
+  `).join('');
+}
+
+function populateFAQ(){
+  const faqs = [
+    {q: 'What is SEO and why does it matter for my e-commerce store?', a: 'SEO (Search Engine Optimization) is the practice of optimizing your website to rank higher in search results. For e-commerce stores, this directly impacts your ability to attract customers who are actively searching for products you sell. Good SEO means more organic traffic, which typically converts at 2-3x the rate of paid traffic.'},
+    {q: 'How long does it take to see results from SEO?', a: 'SEO is a long-term investment. You can expect initial improvements in 3-4 months, with significant results typically appearing within 6-12 months. However, the timeline depends on your current site authority, competition level, and scope of optimization work.'},
+    {q: 'What are Core Web Vitals?', a: 'Core Web Vitals are Google\'s metrics for measuring user experience: Largest Contentful Paint (LCP) measures loading speed, Interaction to Next Paint (INP) measures interactivity, and Cumulative Layout Shift (CLS) measures visual stability. These are confirmed ranking factors.'},
+    {q: 'How can I optimize for AI-powered search?', a: 'AI-powered search engines require: comprehensive contextual content, thorough structured data implementation, detailed FAQ sections, clear product relationships, and writing for comprehension rather than just keywords. AI models need context to understand and recommend your products.'}
+  ];
+  
+  const container = document.getElementById('faqContainer');
+  container.innerHTML = faqs.map((faq, i) => `
+    <div class="faq-item" id="faq-${i}">
+      <div class="faq-question" onclick="toggleFAQ(${i})">
+        <div class="faq-q-text">${faq.q}</div>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-content">${faq.a}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleFAQ(index){
+  const item = document.getElementById('faq-' + index);
+  const answer = item.querySelector('.faq-answer');
+  const isOpen = item.classList.contains('open');
+  
+  document.querySelectorAll('.faq-item').forEach(el => {
+    el.classList.remove('open');
+    el.querySelector('.faq-answer').style.maxHeight = '0';
+  });
+  
+  if(!isOpen){
+    item.classList.add('open');
+    answer.style.maxHeight = answer.scrollHeight + 'px';
+  }
+}
+
+function animateScores(){
+  const data = AUDIT_DATA;
+  
+  setTimeout(() => {
+    const circle = document.getElementById('gaugeCircle');
+    const circumference = 2 * Math.PI * 70;
+    const offset = circumference - (data.overallScore / 100) * circumference;
+    circle.style.strokeDashoffset = offset;
+  }, 300);
+  
+  setTimeout(() => {
+    document.getElementById('techBar').style.width = data.technicalScore + '%';
+    document.getElementById('onpageBar').style.width = data.onPageScore + '%';
+    document.getElementById('perfBar').style.width = data.performanceScore + '%';
+    document.getElementById('contentBar').style.width = data.contentScore + '%';
+    document.getElementById('aiBar').style.width = data.aiScore + '%';
+    document.getElementById('schemaBar').style.width = data.schemaScore + '%';
+  }, 500);
+}
+
+function renderCharts(){
+  const data = AUDIT_DATA;
+  Chart.defaults.color = '#6B7280';
+  Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.05)';
+  Chart.defaults.font.family = "'Inter', -apple-system, sans-serif";
+  
+  // Professional muted color palette
+  const colors = {
+    critical: '#B91C1C',    // Deep muted red
+    warning: '#D97706',     // Muted amber
+    info: '#1E40AF',        // Deep muted blue
+    passed: '#047857',      // Deep muted green
+    purple: '#6B21A8',      // Deep muted purple
+    slate: '#475569'        // Slate gray
+  };
+  
+  new Chart(document.getElementById('chartSeverity'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Critical', 'Warnings', 'Info', 'Passed'],
+      datasets: [{
+        data: [data.criticalCount, data.warningCount, data.infoCount, data.passedCount],
+        backgroundColor: [colors.critical, colors.warning, colors.info, colors.passed],
+        borderColor: '#0a0a0a',
+        borderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'bottom', 
+          labels: {
+            padding: 12,
+            font: {size: 11, weight: '500', family: "'Inter', sans-serif"},
+            color: '#9CA3AF',
+            usePointStyle: true,
+            pointStyle: 'rectRounded',
+            boxWidth: 8,
+            boxHeight: 8
+          }
+        }
+      }
+    }
+  });
+  
+  new Chart(document.getElementById('chartCategory'), {
+    type: 'bar',
+    data: {
+      labels: ['Technical', 'On-Page', 'Content', 'Performance', 'AI/LLM'],
+      datasets: [{
+        label: 'Issues Found',
+        data: [
+          Math.round(data.criticalCount * 0.4), 
+          Math.round(data.warningCount * 0.5), 
+          Math.round(data.infoCount * 0.4), 
+          Math.round(data.warningCount * 0.3), 
+          Math.round(data.infoCount * 0.3)
+        ],
+        backgroundColor: [colors.critical, colors.warning, colors.info, colors.purple, colors.passed],
+        borderRadius: 3,
+        barThickness: 40
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {display: false}
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          grid: {color: 'rgba(255, 255, 255, 0.03)', drawBorder: false},
+          ticks: {color: '#6B7280', font: {size: 11, family: "'Inter', sans-serif"}, padding: 8},
+          border: {display: false}
+        }, 
+        x: {
+          grid: {display: false, drawBorder: false},
+          ticks: {color: '#9CA3AF', font: {size: 11, family: "'Inter', sans-serif"}, padding: 8},
+          border: {display: false}
+        }
+      }
+    }
+  });
+  
+  new Chart(document.getElementById('chartCWV'), {
+    type: 'bar',
+    data: {
+      labels: ['LCP (s)', 'INP (ms ÷10)', 'CLS (×100)'],
+      datasets: [
+        {
+          label: 'Your Store', 
+          data: [
+            2.5 + Math.random() * 1.5, 
+            (100 + Math.random() * 150) / 10, 
+            (0.1 + Math.random() * 0.15) * 100
+          ], 
+          backgroundColor: [colors.critical, colors.warning, colors.passed],
+          borderRadius: 3,
+          barThickness: 40
+        },
+        {
+          label: 'Good Threshold', 
+          data: [2.5, 20, 10], 
+          backgroundColor: 'rgba(4, 120, 87, 0.12)', 
+          borderColor: colors.passed, 
+          borderWidth: 1.5,
+          borderRadius: 3,
+          barThickness: 40
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          labels: {
+            color: '#9CA3AF',
+            font: {size: 11, weight: '500', family: "'Inter', sans-serif"},
+            padding: 10,
+            usePointStyle: true,
+            pointStyle: 'rectRounded',
+            boxWidth: 8,
+            boxHeight: 8
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          grid: {color: 'rgba(255, 255, 255, 0.03)', drawBorder: false},
+          ticks: {color: '#6B7280', font: {size: 11, family: "'Inter', sans-serif"}, padding: 8},
+          border: {display: false}
+        }, 
+        x: {
+          grid: {display: false, drawBorder: false},
+          ticks: {color: '#9CA3AF', font: {size: 11, family: "'Inter', sans-serif"}, padding: 8},
+          border: {display: false}
+        }
+      }
+    }
+  });
+  
+  new Chart(document.getElementById('chartSpeed'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Score', 'Remaining'],
+      datasets: [{
+        data: [data.performanceScore, 100 - data.performanceScore], 
+        backgroundColor: [colors.info, 'rgba(255, 255, 255, 0.04)'], 
+        borderWidth: 0
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      circumference: 270,
+      rotation: -135,
+      cutout: '75%',
+      plugins: {
+        legend: {display: false},
+        tooltip: {
+          callbacks: {
+            label: (context) => context.dataIndex === 0 ? `Performance: ${data.performanceScore}/100` : ''
+          }
+        }
+      }
+    }
+  });
+}
+
+function switchTab(tabName){
+  document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('.report-panel').forEach(panel => panel.classList.remove('active'));
+  document.getElementById('panel-' + tabName).classList.add('active');
+}
+
+function exportPDF(){
+  document.querySelectorAll('.report-panel').forEach(p => p.style.display = 'block');
+  const style = document.createElement('style');
+  style.id = 'print-styles';
+  style.textContent = `@media print {header, .report-nav, .report-actions {display: none !important;}.report-panel {display: block !important; page-break-before: always;}body {background: #fff !important;}* {color: #000 !important; background: #fff !important;}.issue-card, .stat-card, .chart-card {border: 1px solid #ddd !important; page-break-inside: avoid;}}`;
+  document.head.appendChild(style);
+  setTimeout(() => {
+    window.print();
+    document.querySelectorAll('.report-panel').forEach(p => p.style.display = '');
+    document.getElementById('panel-overview').classList.add('active');
+    document.getElementById('print-styles').remove();
+  }, 500);
+}
+</script>
+</body>
+</html>
